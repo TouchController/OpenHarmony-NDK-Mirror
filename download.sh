@@ -6,10 +6,11 @@ function bundle() {
     id="$ID_BASE-$1";
     url="$2";
     sha256="$3";
-    prefix="$4";
+    arch="$4";
+    prefix="$5";
     artifacts_path="artifacts/$id";
     output_dir="archives/$id";
-    shift 4;
+    shift 5;
 
     sha256_file="$output_dir/sha256";
     sdk_file="$output_dir/sdk.tar.gz";
@@ -33,7 +34,7 @@ function bundle() {
 
     mkdir -p "$artifacts_path";
     for platform in "$@"; do
-        path="$prefix/$platform/native-$platform-x64-26.0.0.38-Beta.zip";
+        path="$prefix/$platform/native-$platform-$arch-26.0.0.38-Beta.zip";
         target="$artifacts_path/$path";
         target_dir="$(dirname "$target")";
         target_name="$(basename "$target")";
@@ -56,10 +57,18 @@ function bundle() {
 bundle windows-linux \
     "https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public.tar.gz" \
     "https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public.tar.gz.sha256" \
+    "x64" \
     "ohos-sdk" \
     {linux,ohos,windows};
 bundle mac \
     "https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-mac-public.tar.gz" \
     "https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-mac-public.tar.gz.sha256" \
+    "x64" \
+    "sdk/packages/ohos-sdk" \
+    darwin;
+bundle mac-arm64 \
+    "https://repo.huaweicloud.com/openharmony/os/7.0-Release/L2-SDK-MAC-M1-PUBLIC.tar.gz" \
+    "https://repo.huaweicloud.com/openharmony/os/7.0-Release/L2-SDK-MAC-M1-PUBLIC.tar.gz.sha256" \
+    "arm64" \
     "sdk/packages/ohos-sdk" \
     darwin;
